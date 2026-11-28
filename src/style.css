@@ -1,0 +1,59 @@
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color-scheme: light;
+  --color-bg: #f2f0e9;
+  --color-surface: #fffdf8;
+  --color-surface-hover: #f8f5ee;
+  --color-text-primary: #343d37;
+  --color-text-secondary: #59635d;
+  --color-border-strong: #969f97;
+  --color-focus-ring: #476d52;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-xl: 20px;
+  --font-weight-medium: 600;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-8: 32px;
+  --radius-full: 999px;
+  --radius-md: 8px;
+}
+html.dark {
+  color-scheme: dark;
+  --color-bg: #111922;
+  --color-surface: #1c2631;
+  --color-surface-hover: #2b3844;
+  --color-text-primary: #e1e8e3;
+  --color-text-secondary: #b1bdbb;
+  --color-border-strong: #6e8286;
+  --color-focus-ring: #a4c9b7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text-primary); }
+button { font: inherit; }
+button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 3px; }
+::selection { background: #41634f; color: #fffdf8; }
+html, body, #app { width: 100%; height: 100%; overflow: hidden; }
+#app { padding: 20px 24px; }
+#app .collection-scene-page { height: 100%; min-height: 0; gap: 14px; }
+#app .scene-heading { flex: none; flex-wrap: nowrap; align-items: center; }
+#app .scene-stage { min-height: 0; }
+#app .scene-stage .scene-viewport { min-height: 0; }
+.scene-theme { border: 1px solid var(--scene-line); border-radius: 999px; background: var(--scene-control); color: var(--scene-ink); padding: 10px 16px; min-height: 44px; flex-shrink: 0; cursor: pointer; font-size: 13px; }
+.scene-theme:hover { background: var(--scene-control-hover); }
+#app .scene-speeds button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) {
+  #app { padding: 12px; }
+  #app .collection-scene-page { gap: 10px; }
+  #app .scene-heading h1 { font-size: 18px; }
+  #app .scene-description { font-size: 12px; max-width: 22em; }
+  #app .scene-theme { padding-inline: 12px; }
+}
+@media (max-height: 480px) {
+  #app { padding: 8px; }
+  #app .scene-heading .scene-description { display: none; }
+  #app .collection-scene-page { gap: 6px; }
+}
